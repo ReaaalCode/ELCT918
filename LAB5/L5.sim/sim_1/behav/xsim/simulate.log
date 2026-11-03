@@ -1,0 +1,197 @@
+Time resolution is 1 ps
+ERROR: Could not open VCD file waves/lab5_task2_expanded.vcd for writing.
+CASE: synchronous active-low reset
+  PASS: reset clears both accumulators and valid state
+  PASS: ready returns after reset release
+CASE PASS: synchronous active-low reset
+CASE: 2 x 1.5 E2M1
+  PASS: no early valid at k
+  PASS: no early valid at k+1
+  PASS: no early valid at k+2
+  OBS: p=4200 acc=40400000 base_p=4200 base_acc=40400000 invalid=0
+  PASS: valid at k+3
+  PASS: approximate product matches Python oracle
+  PASS: approximate FP32 accumulator matches Python oracle
+  PASS: genuine FP16 baseline product matches Python oracle
+  PASS: baseline FP32 accumulator matches Python oracle
+  PASS: invalid flag agrees across variants
+  PASS: inside/shared correction equivalence
+CASE PASS: 2 x 1.5 E2M1
+CASE: 1.5 x 1.5 E2M1
+  PASS: no early valid at k
+  PASS: no early valid at k+1
+  PASS: no early valid at k+2
+  OBS: p=4000 acc=40000000 base_p=4080 base_acc=40100000 invalid=0
+  PASS: valid at k+3
+  PASS: approximate product matches Python oracle
+  PASS: approximate FP32 accumulator matches Python oracle
+  PASS: genuine FP16 baseline product matches Python oracle
+  PASS: baseline FP32 accumulator matches Python oracle
+  PASS: invalid flag agrees across variants
+  PASS: inside/shared correction equivalence
+CASE PASS: 1.5 x 1.5 E2M1
+CASE: 1.25 x 1.5 E2M1
+  PASS: no early valid at k
+  PASS: no early valid at k+1
+  PASS: no early valid at k+2
+  OBS: p=3f00 acc=3fe00000 base_p=3f80 base_acc=3ff00000 invalid=0
+  PASS: valid at k+3
+  PASS: approximate product matches Python oracle
+  PASS: approximate FP32 accumulator matches Python oracle
+  PASS: genuine FP16 baseline product matches Python oracle
+  PASS: baseline FP32 accumulator matches Python oracle
+  PASS: invalid flag agrees across variants
+  PASS: inside/shared correction equivalence
+CASE PASS: 1.25 x 1.5 E2M1
+CASE: E3M0 format
+  PASS: no early valid at k
+  PASS: no early valid at k+1
+  PASS: no early valid at k+2
+  OBS: p=4400 acc=40800000 base_p=4400 base_acc=40800000 invalid=0
+  PASS: valid at k+3
+  PASS: approximate product matches Python oracle
+  PASS: approximate FP32 accumulator matches Python oracle
+  PASS: genuine FP16 baseline product matches Python oracle
+  PASS: baseline FP32 accumulator matches Python oracle
+  PASS: invalid flag agrees across variants
+  PASS: inside/shared correction equivalence
+CASE PASS: E3M0 format
+CASE: E1M2 normal format
+  PASS: no early valid at k
+  PASS: no early valid at k+1
+  PASS: no early valid at k+2
+  OBS: p=4600 acc=40c00000 base_p=4600 base_acc=40c00000 invalid=0
+  PASS: valid at k+3
+  PASS: approximate product matches Python oracle
+  PASS: approximate FP32 accumulator matches Python oracle
+  PASS: genuine FP16 baseline product matches Python oracle
+  PASS: baseline FP32 accumulator matches Python oracle
+  PASS: invalid flag agrees across variants
+  PASS: inside/shared correction equivalence
+CASE PASS: E1M2 normal format
+CASE: negative activation
+  PASS: no early valid at k
+  PASS: no early valid at k+1
+  PASS: no early valid at k+2
+  OBS: p=c200 acc=c0400000 base_p=c200 base_acc=c0400000 invalid=0
+  PASS: valid at k+3
+  PASS: approximate product matches Python oracle
+  PASS: approximate FP32 accumulator matches Python oracle
+  PASS: genuine FP16 baseline product matches Python oracle
+  PASS: baseline FP32 accumulator matches Python oracle
+  PASS: invalid flag agrees across variants
+  PASS: inside/shared correction equivalence
+CASE PASS: negative activation
+CASE: negative FP4 weight
+  PASS: no early valid at k
+  PASS: no early valid at k+1
+  PASS: no early valid at k+2
+  OBS: p=c200 acc=c0400000 base_p=c200 base_acc=c0400000 invalid=0
+  PASS: valid at k+3
+  PASS: approximate product matches Python oracle
+  PASS: approximate FP32 accumulator matches Python oracle
+  PASS: genuine FP16 baseline product matches Python oracle
+  PASS: baseline FP32 accumulator matches Python oracle
+  PASS: invalid flag agrees across variants
+  PASS: inside/shared correction equivalence
+CASE PASS: negative FP4 weight
+CASE: zero activation
+  PASS: no early valid at k
+  PASS: no early valid at k+1
+  PASS: no early valid at k+2
+  OBS: p=0000 acc=00000000 base_p=0000 base_acc=00000000 invalid=0
+  PASS: valid at k+3
+  PASS: approximate product matches Python oracle
+  PASS: approximate FP32 accumulator matches Python oracle
+  PASS: genuine FP16 baseline product matches Python oracle
+  PASS: baseline FP32 accumulator matches Python oracle
+  PASS: invalid flag agrees across variants
+  PASS: inside/shared correction equivalence
+CASE PASS: zero activation
+CASE: FP16 subnormal activation is zero
+  PASS: no early valid at k
+  PASS: no early valid at k+1
+  PASS: no early valid at k+2
+  OBS: p=0000 acc=00000000 base_p=0000 base_acc=00000000 invalid=0
+  PASS: valid at k+3
+  PASS: approximate product matches Python oracle
+  PASS: approximate FP32 accumulator matches Python oracle
+  PASS: genuine FP16 baseline product matches Python oracle
+  PASS: baseline FP32 accumulator matches Python oracle
+  PASS: invalid flag agrees across variants
+  PASS: inside/shared correction equivalence
+CASE PASS: FP16 subnormal activation is zero
+CASE: zero FP4 weight
+  PASS: no early valid at k
+  PASS: no early valid at k+1
+  PASS: no early valid at k+2
+  OBS: p=0000 acc=00000000 base_p=0000 base_acc=00000000 invalid=0
+  PASS: valid at k+3
+  PASS: approximate product matches Python oracle
+  PASS: approximate FP32 accumulator matches Python oracle
+  PASS: genuine FP16 baseline product matches Python oracle
+  PASS: baseline FP32 accumulator matches Python oracle
+  PASS: invalid flag agrees across variants
+  PASS: inside/shared correction equivalence
+CASE PASS: zero FP4 weight
+CASE: E2M1 SNC conversion
+  PASS: no early valid at k
+  PASS: no early valid at k+1
+  PASS: no early valid at k+2
+  OBS: p=3c00 acc=3f800000 base_p=3c00 base_acc=3f800000 invalid=0
+  PASS: valid at k+3
+  PASS: approximate product matches Python oracle
+  PASS: approximate FP32 accumulator matches Python oracle
+  PASS: genuine FP16 baseline product matches Python oracle
+  PASS: baseline FP32 accumulator matches Python oracle
+  PASS: invalid flag agrees across variants
+  PASS: inside/shared correction equivalence
+CASE PASS: E2M1 SNC conversion
+CASE: synchronous active-low reset
+  PASS: reset clears both accumulators and valid state
+  PASS: ready returns after reset release
+CASE PASS: synchronous active-low reset
+CASE: plain mpFPMA
+  PASS: no early valid at k
+  PASS: no early valid at k+1
+  PASS: no early valid at k+2
+  OBS: p=4100 acc=40200000 base_p=3c00 base_acc=3f800000 invalid=0
+  PASS: valid at k+3
+  PASS: approximate product matches Python oracle
+  PASS: approximate FP32 accumulator matches Python oracle
+  PASS: genuine FP16 baseline product matches Python oracle
+  PASS: baseline FP32 accumulator matches Python oracle
+  PASS: invalid flag agrees across variants
+  PASS: inside/shared correction equivalence
+CASE PASS: plain mpFPMA
+CASE: synchronous active-low reset
+  PASS: reset clears both accumulators and valid state
+  PASS: ready returns after reset release
+CASE PASS: synchronous active-low reset
+CASE: SNC only
+  PASS: no early valid at k
+  PASS: no early valid at k+1
+  PASS: no early valid at k+2
+  OBS: p=4000 acc=40000000 base_p=3c00 base_acc=3f800000 invalid=0
+  PASS: valid at k+3
+  PASS: approximate product matches Python oracle
+  PASS: approximate FP32 accumulator matches Python oracle
+  PASS: genuine FP16 baseline product matches Python oracle
+  PASS: baseline FP32 accumulator matches Python oracle
+  PASS: invalid flag agrees across variants
+  PASS: inside/shared correction equivalence
+CASE PASS: SNC only
+CASE: synchronous active-low reset
+  PASS: reset clears both accumulators and valid state
+  PASS: ready returns after reset release
+CASE PASS: synchronous active-low reset
+CASE: C1 only
+  PASS: no early valid at k
+  PASS: no early valid at k+1
+  PASS: no early valid at k+2
+  OBS: p=4136 acc=4026c000 base_p=3c00 base_acc=3f800000 invalid=0
+  PASS: valid at k+3
+  PASS: approximate product matches Python oracle
+  PASS: approximate FP32 accumulator matches Python oracle
+  PASS: genuine FP16 baseline product matches Python oracle
+  PASS: ba
