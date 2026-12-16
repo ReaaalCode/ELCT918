@@ -1,0 +1,28 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Data (ImageNet subset, exported tensors/hex) — not redistributable / regenerable
+data/
+
+# Course material & lab references: kept locally, not published
+# (contains the copyrighted paper PDF, handouts and old lab outputs)
+Material/
+
+# Editor
+.vscode/
+
+# Vivado / simulation outputs
+*.jou
+*.log
+*.str
+*.wdb
+*.pb
+.Xil/
+xsim.dir/
+vivado_proj*/
+*.cache/
+*.runs/
+*.hw/
+*.ip_user_files/
