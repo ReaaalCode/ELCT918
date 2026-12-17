@@ -1,0 +1,48 @@
+START conv1: 64 filters
+PROGRESS conv1: 32/64 filters
+PROGRESS conv1: 64/64 filters
+PASS conv1: 46656 FP16 words, zero mismatches
+START conv2: 192 filters
+PROGRESS conv2: 32/192 filters
+PROGRESS conv2: 64/192 filters
+PROGRESS conv2: 96/192 filters
+PROGRESS conv2: 128/192 filters
+PROGRESS conv2: 160/192 filters
+PROGRESS conv2: 192/192 filters
+PASS conv2: 32448 FP16 words, zero mismatches
+START conv3: 384 filters
+PROGRESS conv3: 32/384 filters
+PROGRESS conv3: 64/384 filters
+PROGRESS conv3: 96/384 filters
+PROGRESS conv3: 128/384 filters
+PROGRESS conv3: 160/384 filters
+PROGRESS conv3: 192/384 filters
+PROGRESS conv3: 224/384 filters
+PROGRESS conv3: 256/384 filters
+PROGRESS conv3: 288/384 filters
+PROGRESS conv3: 320/384 filters
+PROGRESS conv3: 352/384 filters
+PROGRESS conv3: 384/384 filters
+PASS conv3: 64896 FP16 words, zero mismatches
+START conv4: 256 filters
+PROGRESS conv4: 32/256 filters
+PROGRESS conv4: 64/256 filters
+PROGRESS conv4: 96/256 filters
+PROGRESS conv4: 128/256 filters
+PROGRESS conv4: 160/256 filters
+PROGRESS conv4: 192/256 filters
+PROGRESS conv4: 224/256 filters
+PROGRESS conv4: 256/256 filters
+PASS conv4: 43264 FP16 words, zero mismatches
+START conv5: 256 filters
+PROGRESS conv5: 32/256 filters
+PROGRESS conv5: 64/256 filters
+PROGRESS conv5: 96/256 filters
+PROGRESS conv5: 128/256 filters
+PROGRESS conv5: 160/256 filters
+PROGRESS conv5: 192/256 filters
+PROGRESS conv5: 224/256 filters
+PROGRESS conv5: 256/256 filters
+PASS conv5: 9216 FP16 words, zero mismatches
+PASS: Conv1 through Conv5 chained on one image
+- C:/Users/Ec441/OneDrive/Documents/ELCT918/Project/levels/level_a/point_3\alexnet_tb.sv:163: Verilog $finish

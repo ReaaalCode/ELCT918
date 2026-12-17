@@ -26,3 +26,7 @@ vivado_proj*/
 *.runs/
 *.hw/
 *.ip_user_files/
+
+# Office lock files and the QuestaSim transcript
+.~lock.*#
+transcript

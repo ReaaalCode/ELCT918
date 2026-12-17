@@ -43,6 +43,39 @@ The first command writes the preprocessed tensors and labels to `data/subset/`.
 The second runs the pretrained AlexNet baseline and reports top-1 and top-5 on
 the 100-image subset.
 
+## Convolution RTL bring-up
+
+`rtl/conv.sv` computes one output pixel per `start` pulse. Supply the layer
+dimensions, kernel, stride, padding, filter index, output coordinate, and the
+filter's FP32 scale and bias. The scale multiplier accepts finite normal FP32
+operands and zero.
+Use positive dimensions and stride, and keep addresses within the configured
+memory widths. The activation and packed weight memories each have a one-clock
+read latency and start at address zero for the loaded layer. When `done` pulses,
+`acc` holds the raw FP32 sum and `pixel` holds the unpooled FP16 output. The engine
+uses input-channel, kernel-row, then kernel-column order. Scale multiplication and
+bias addition round separately in FP32. ReLU and FP16 round-to-nearest-even follow,
+with FP16 subnormals flushed after rounding.
+
+`rtl/max_pool.sv` holds a scratch BRAM for one unpooled plane and an output BRAM
+for the pooled planes. Write `pixel` to scratch when `conv.done` pulses, using
+the current row and column as the scratch address. After the plane is stored,
+start the pool with its input width, output dimensions, kernel, stride, and
+output base address for that filter. Supply positive dimensions and windows
+that fit inside the plane. The pool expects nonnegative FP16 values from ReLU
+and reads or writes its BRAMs in order. Scratch writes and output reads are
+available while the pool is idle. Output reads take one clock.
+
+With the [Point 2 vectors](levels/level_a/point_2/README.md) generated, run the
+Vivado simulation from the repository root. `--full` runs all 64 Conv1 filters
+on image 1, reuses one scratch plane, and compares all 46,656 pooled FP16 words
+after reading the complete output BRAM. Use `--plane` for filter 0 only or omit
+both flags for the short convolution check.
+
+```powershell
+.venv\Scripts\python scripts/test_conv.py --full
+```
+
 ## Status
 Phase 0 complete. The FP32 baseline on the 100 assigned validation images is
 59.0% top-1 and 86.0% top-5.
