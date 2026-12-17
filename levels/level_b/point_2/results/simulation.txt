@@ -1,0 +1,21 @@
+TEST 1: PING
+TEST 2: unknown opcode, then a UART parity error
+  STATUS = 00100000  illegal opcode
+  STATUS = 01100000  parity error
+  STATUS = 00000000  cleared
+TEST 3: LOAD 1100 words in 3 packets, with other traffic in between
+  STATUS = 00000001  armed
+  STATUS = 00000110  load done
+  READ back 1100 words: 0 mismatches
+TEST 4: a packet with a bad CRC does not reach memory
+  STATUS = 00001101  CRC error, still armed
+  STATUS = 00000110  load done
+  READ back 512 words: 0 mismatches
+TEST 5: a missing packet is reported as lost
+  STATUS = 00010101  packet lost, still armed
+TEST 6: a packet with no LOAD armed is unexpected
+  STATUS = 10000100  unexpected packet
+TEST 7: a half-sent command times out, then the link still works
+SUMMARY: 26 checks, 0 errors
+PASS: host link
+Wall time: 41 s

@@ -1,0 +1,94 @@
+#-----------------------------------------------------------
+# xsim v2023.2.2 (64-bit)
+# SW Build 4126759 on Thu Feb  8 23:53:51 MST 2024
+# IP Build 4126054 on Fri Feb  9 11:39:09 MST 2024
+# SharedData Build 4115275 on Tue Jan 30 00:40:57 MST 2024
+# Start of session at: Thu Dec 17 18:02:51 2026
+# Process ID: 6980
+# Current directory: C:/Users/Ec441/OneDrive/Documents/ELCT918/Project/levels/level_b/point_1/build/ip_proj.sim/sim_1/behav/xsim
+# Command line: xsim.exe -log simulate.log -mode tcl -source {xsim.dir/ddr_tb_behav/xsim_script.tcl}
+# Log file: C:/Users/Ec441/OneDrive/Documents/ELCT918/Project/levels/level_b/point_1/build/ip_proj.sim/sim_1/behav/xsim/simulate.log
+# Journal file: C:/Users/Ec441/OneDrive/Documents/ELCT918/Project/levels/level_b/point_1/build/ip_proj.sim/sim_1/behav/xsim\xsim.jou
+# Running On: Bro, OS: Windows, CPU Frequency: 3194 MHz, CPU Physical cores: 16, Host memory: 16498 MB
+#-----------------------------------------------------------
+source xsim.dir/ddr_tb_behav/xsim_script.tcl
+# xsim {ddr_tb_behav} -autoloadwcfg -tclbatch {ddr_tb.tcl} -key {Behavioral:sim_1:Functional:ddr_tb}
+Time resolution is 1 fs
+source ddr_tb.tcl
+## set curr_wave [current_wave_config]
+## if { [string length $curr_wave] == 0 } {
+##   if { [llength [get_objects]] > 0} {
+##     add_wave /
+##     set_property needs_save false [current_wave_config]
+##   } else {
+##      send_msg_id Add_Wave-1 WARNING "No top level signals found. Simulator will start without a wave window. If you want to open a wave window go to 'File->New Waveform Configuration' or type 'create_wave_config' in the TCL console."
+##   }
+## }
+## run all
+############# Write Clocks PLLE2_ADV Parameters #############
+
+nCK_PER_CLK      =       2
+CLK_PERIOD       =    4999
+CLKIN1_PERIOD    =   4.999
+DIVCLK_DIVIDE    =       1
+CLKFBOUT_MULT    =       6
+VCO_PERIOD       =   833.0
+CLKOUT0_DIVIDE_F =       2
+CLKOUT1_DIVIDE   =       4
+CLKOUT2_DIVIDE   =      64
+CLKOUT3_DIVIDE   =       8
+CLKOUT0_PERIOD   =    1666
+CLKOUT1_PERIOD   =    3332
+CLKOUT2_PERIOD   =   53312
+CLKOUT3_PERIOD   =    6664
+CLKOUT4_PERIOD   =    6664
+############################################################
+
+############# MMCME2_ADV Parameters #############
+
+MMCM_MULT_F           =           7
+MMCM_VCO_FREQ (MHz)   = 1200.000
+MMCM_VCO_PERIOD       = 833.333
+#################################################
+
+ddr_tb.dut.u_ram.Inst_DDR.u_ddr_mig.u_memc_ui_top_std.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : BYTE_LANES_B0 = f BYTE_LANES_B1 = 0 DATA_CTL_B0 = 5 DATA_CTL_B1 = 0
+ddr_tb.dut.u_ram.Inst_DDR.u_ddr_mig.u_memc_ui_top_std.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : HIGHEST_LANE =           4 HIGHEST_LANE_B0 =           4 HIGHEST_LANE_B1 =           0
+ddr_tb.dut.u_ram.Inst_DDR.u_ddr_mig.u_memc_ui_top_std.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : HIGHEST_BANK =           1
+ddr_tb.dut.u_ram.Inst_DDR.u_ddr_mig.u_memc_ui_top_std.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : FREQ_REF_PERIOD         = 1666.00 
+ddr_tb.dut.u_ram.Inst_DDR.u_ddr_mig.u_memc_ui_top_std.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : DDR_TCK                 = 3333 
+ddr_tb.dut.u_ram.Inst_DDR.u_ddr_mig.u_memc_ui_top_std.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PO_S2_TAPS_SIZE         = 13.02 
+ddr_tb.dut.u_ram.Inst_DDR.u_ddr_mig.u_memc_ui_top_std.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PO_CIRC_BUF_EARLY       = 1 
+ddr_tb.dut.u_ram.Inst_DDR.u_ddr_mig.u_memc_ui_top_std.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PO_CIRC_BUF_OFFSET      = 1783.43 
+ddr_tb.dut.u_ram.Inst_DDR.u_ddr_mig.u_memc_ui_top_std.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PO_CIRC_BUF_META_ZONE   = 200.00 
+ddr_tb.dut.u_ram.Inst_DDR.u_ddr_mig.u_memc_ui_top_std.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PO_STG2_FINE_INTR_DLY   = 944.72 
+ddr_tb.dut.u_ram.Inst_DDR.u_ddr_mig.u_memc_ui_top_std.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PO_STG2_COARSE_INTR_DLY = 604.85 
+ddr_tb.dut.u_ram.Inst_DDR.u_ddr_mig.u_memc_ui_top_std.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PO_STG2_INTRINSIC_DELAY = 1549.57 
+ddr_tb.dut.u_ram.Inst_DDR.u_ddr_mig.u_memc_ui_top_std.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PO_CIRC_BUF_DELAY       = 60 
+ddr_tb.dut.u_ram.Inst_DDR.u_ddr_mig.u_memc_ui_top_std.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PO_INTRINSIC_DELAY      = 1549.57 
+ddr_tb.dut.u_ram.Inst_DDR.u_ddr_mig.u_memc_ui_top_std.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PO_DELAY                = 2330.51 
+ddr_tb.dut.u_ram.Inst_DDR.u_ddr_mig.u_memc_ui_top_std.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PO_OCLK_DELAY           = 0 
+ddr_tb.dut.u_ram.Inst_DDR.u_ddr_mig.u_memc_ui_top_std.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : L_PHY_0_PO_FINE_DELAY   = 60 
+ddr_tb.dut.u_ram.Inst_DDR.u_ddr_mig.u_memc_ui_top_std.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PI_STG1_INTRINSIC_DELAY = 0.00 
+ddr_tb.dut.u_ram.Inst_DDR.u_ddr_mig.u_memc_ui_top_std.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PI_STG2_INTRINSIC_DELAY = 919.47 
+ddr_tb.dut.u_ram.Inst_DDR.u_ddr_mig.u_memc_ui_top_std.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PI_INTRINSIC_DELAY      = 919.47 
+ddr_tb.dut.u_ram.Inst_DDR.u_ddr_mig.u_memc_ui_top_std.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PI_MAX_STG2_DELAY       = 819.98 
+ddr_tb.dut.u_ram.Inst_DDR.u_ddr_mig.u_memc_ui_top_std.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PI_OFFSET               = 212.00 
+ddr_tb.dut.u_ram.Inst_DDR.u_ddr_mig.u_memc_ui_top_std.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PI_STG2_DELAY           = 212.00 
+ddr_tb.dut.u_ram.Inst_DDR.u_ddr_mig.u_memc_ui_top_std.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy :PI_STG2_DELAY_CAND       = 212.00 
+ddr_tb.dut.u_ram.Inst_DDR.u_ddr_mig.u_memc_ui_top_std.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : DEFAULT_RCLK_DELAY      = 16 
+ddr_tb.dut.u_ram.Inst_DDR.u_ddr_mig.u_memc_ui_top_std.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : RCLK_SELECT_EDGE        = 111 
+ddr_tb.u_mem.cmd_task: at time 1595862.0 ps WARNING: 200 us is required before CKE goes active.
+PHY_INIT: Memory Initialization completed at 15341765.0 ps
+PHY_INIT: Phaser_In Phase Locked at 17408432.0 ps
+PHY_INIT: Phaser_In DQSFOUND completed at 28921765.0 ps
+PHY_INIT: Read Leveling Stage 1 completed at 49021765.0 ps
+PHY_INIT : PRBS/PER_BIT calibration completed at 49021765.0 ps
+PHY_INIT : COMPLEX OCLKDELAY calibration completed at 49021765.0 ps
+CALIB done at 51.5 us
+TEST 256 words, stride 262147, errors 0, 208.1 us after calibration
+PASS: DDR2 write/read
+$finish called at time : 259615 ns : File "C:/Users/Ec441/OneDrive/Documents/ELCT918/Project/levels/level_b/point_1/tb/ddr_tb.sv" Line 47
+run: Time (s): cpu = 00:00:04 ; elapsed = 00:20:56 . Memory (MB): peak = 220.277 ; gain = 0.000
+## quit
+INFO: xsimkernel Simulation Memory Usage: 80004 KB (Peak: 80004 KB), Simulation CPU Usage: 1250093 ms
+INFO: [Common 17-206] Exiting xsim at Thu Dec 17 18:23:50 2026...

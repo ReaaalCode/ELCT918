@@ -30,3 +30,6 @@ vivado_proj*/
 # Office lock files and the QuestaSim transcript
 .~lock.*#
 transcript
+
+# Vivado build folders
+levels/**/build/
