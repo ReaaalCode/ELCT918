@@ -34,3 +34,6 @@ transcript
 # Vivado build folders
 levels/**/build/
 clockInfo.txt
+
+# Output the DDR2 IP writes to its old Lab 7 folder during a board build
+levels/Lab7.gen/

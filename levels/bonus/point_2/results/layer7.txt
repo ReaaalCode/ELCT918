@@ -1,0 +1,9 @@
+FC7 through the full system, P = 8 lanes
+  4210688 words of filter records placed in DDR2 at 10075328
+  LOAD 4096 input words into buffer A (8 packets)
+  RUN fc7
+  CYCLES = 117919746 (2.358 s at 50 MHz)
+  OUTPUT fc7: 4096 words, 0 mismatches
+SUMMARY fc7: 7 checks, 0 errors, 117919746 cycles
+PASS: fc7
+Wall time: 142 s

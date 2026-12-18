@@ -87,3 +87,5 @@ both flags for the short convolution check.
 - [Level D](levels/level_d/README.md) done: all 100 images on the board, bit-exact, 56% top-1 and
   80% top-5; 8.5 J per image; second configuration with 4 PEs (13.47 s per image); the paper's
   claim mostly holds on this FPGA.
+- [Bonus](levels/bonus/README.md) done: FC6–FC8 also on the FPGA (same engine). All 100 images run
+  through all eight layers on the board, bit-exact, 56% top-1 and 79% top-5, 14.58 s per image.

@@ -1,0 +1,4 @@
+fc_layers,images,top1_percent,top5_percent,top1_same_as_fp32_fc
+"FP32 FC (host, Level D)",100,56,80,100
+"FP4 FC, exact multiply",100,57,78,92
+"FP4 FC, AxCore bit-exact (conv engine)",100,56,79,94
