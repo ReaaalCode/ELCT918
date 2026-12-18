@@ -1,0 +1,29 @@
+Reference ready for 5 images
+  weights 1,048,576/15,314,016 words
+  weights 2,097,152/15,314,016 words
+  weights 3,145,728/15,314,016 words
+  weights 4,194,304/15,314,016 words
+  weights 5,242,880/15,314,016 words
+  weights 6,291,456/15,314,016 words
+  weights 7,340,032/15,314,016 words
+  weights 8,388,608/15,314,016 words
+  weights 9,437,184/15,314,016 words
+  weights 10,485,760/15,314,016 words
+  weights 11,534,336/15,314,016 words
+  weights 12,582,912/15,314,016 words
+  weights 13,631,488/15,314,016 words
+  weights 14,680,064/15,314,016 words
+  weights 15,314,016/15,314,016 words
+image 1: 1000/1000 FC8 outputs match, 729030266 cycles (14.58 s)
+image 2: 1000/1000 FC8 outputs match, 729029823 cycles (14.58 s)
+image 3: 1000/1000 FC8 outputs match, 729030232 cycles (14.58 s)
+image 4: 1000/1000 FC8 outputs match, 729029824 cycles (14.58 s)
+image 5: 1000/1000 FC8 outputs match, 729030164 cycles (14.58 s)
+{
+  "images": 5,
+  "bit_exact_images": 5,
+  "top1_percent": 20.0,
+  "top5_percent": 60.0,
+  "cycles_mean": 729030062,
+  "seconds_mean": 14.581
+}

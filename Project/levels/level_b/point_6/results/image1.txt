@@ -1,0 +1,10 @@
+IMAGE 1 end to end, P = 8
+  1. LOAD all weights: 621760 words into DDR2 (1215 packets)
+  2. LOAD image: 150528 words into buffer A (294 packets)
+  3. RUN 0: Conv1 -> Conv2 -> Conv3 -> Conv4 -> Conv5
+  CYCLES = 346343125 (6.927 s at 50 MHz)
+  4. READ the 9216 output words from buffer B over UART
+  OUTPUT image 1: 9216 words read over UART, 0 mismatches
+SUMMARY image 1: 8 checks, 0 errors, 346343125 cycles
+PASS: image 1
+Wall time: 908 s

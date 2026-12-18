@@ -1,0 +1,5 @@
+# Install torch/torchvision first from the PyTorch CUDA index (see README), then:
+numpy
+pillow
+scipy
+matplotlib

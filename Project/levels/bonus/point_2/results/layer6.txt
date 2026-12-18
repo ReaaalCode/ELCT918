@@ -1,0 +1,9 @@
+FC6 through the full system, P = 8 lanes
+  9453568 words of filter records placed in DDR2 at 621760
+  LOAD 9216 input words into buffer B (18 packets)
+  RUN fc6
+  CYCLES = 264697858 (5.294 s at 50 MHz)
+  OUTPUT fc6: 4096 words, 0 mismatches
+SUMMARY fc6: 7 checks, 0 errors, 264697858 cycles
+PASS: fc6
+Wall time: 264 s

@@ -1,0 +1,3 @@
+ADD: 200000 pairs, 0 differ
+MUL: 184726 pairs, 0 differ
+PASS: pipelined FP32 = 1-clock FP32

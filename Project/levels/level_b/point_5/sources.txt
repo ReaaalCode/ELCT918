@@ -1,0 +1,28 @@
+# Point 5 design sources (Point 4 with the 2-clock FP32 adder and multiplier) (paths from the repository root). Used by run.py.
+# Level A conv engine parts (unchanged)
+rtl/pe.sv
+rtl/relu_fp16.sv
+rtl/bram.sv
+# Level B Point 1: DDR2 port
+levels/level_b/point_1/rtl/ddr_port.sv
+# Level B Point 2: host link
+levels/level_b/point_2/rtl/uart_rx.sv
+levels/level_b/point_2/rtl/uart_tx.sv
+levels/level_b/point_2/rtl/rmii_rx.sv
+levels/level_b/point_2/rtl/crc32_eth.sv
+levels/level_b/point_2/rtl/udp_rx.sv
+levels/level_b/point_2/rtl/eth_load.sv
+levels/level_b/point_2/rtl/ctrl.sv
+# Level B Point 3: host access to the buffers
+levels/level_b/point_3/rtl/buf_port.sv
+# Level B Point 4: P lanes
+levels/level_b/point_4/rtl/max_pool.sv
+levels/level_b/point_4/rtl/layer_ctrl.sv
+levels/level_b/point_4/rtl/accel.sv
+# Level B Point 5: timing
+levels/level_b/point_5/rtl/fp32_add_pipe.sv
+levels/level_b/point_5/rtl/fp32_mul_pipe.sv
+levels/level_b/point_5/rtl/conv_array.sv
+# Testbench
+levels/level_b/point_2/tb/ram2ddr_model.sv
+levels/level_b/point_4/tb/accel_tb.sv

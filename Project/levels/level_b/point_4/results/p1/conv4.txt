@@ -1,0 +1,9 @@
+CONV4 through the full system, P = 1 lanes
+  LOAD 222208 words of filter records into DDR2 (434 packets)
+  LOAD 64896 input words into buffer B (127 packets)
+  RUN conv4
+  CYCLES = 454684929 (9.094 s at 50 MHz)
+  OUTPUT conv4: 43264 words, 0 mismatches
+SUMMARY conv4: 9 checks, 0 errors, 454684929 cycles
+PASS: conv4
+Wall time: 159 s

@@ -1,0 +1,9 @@
+FC8 through the full system, P = 8 lanes
+  1028000 words of filter records placed in DDR2 at 14286016
+  LOAD 4096 input words into buffer B (8 packets)
+  RUN fc8
+  CYCLES = 28789002 (0.576 s at 50 MHz)
+  OUTPUT fc8: 1000 words, 0 mismatches
+SUMMARY fc8: 7 checks, 0 errors, 28789002 cycles
+PASS: fc8
+Wall time: 37 s

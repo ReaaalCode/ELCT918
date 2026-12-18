@@ -1,0 +1,4 @@
+model,images,top1_percent,top5_percent
+FP32 baseline,100,59,86
+E2M1 AxCore bit-exact (RTL arithmetic),100,56,80
+top1_agreement_with_fp32,100,75,

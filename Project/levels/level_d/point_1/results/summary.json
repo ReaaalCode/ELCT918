@@ -1,0 +1,10 @@
+{
+  "images": 100,
+  "bit_exact_images": 100,
+  "top1_percent": 56.0,
+  "top5_percent": 80.0,
+  "cycles_min": 345180216,
+  "cycles_max": 345180324,
+  "cycles_mean": 345180262,
+  "seconds_mean": 6.904
+}

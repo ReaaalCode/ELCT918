@@ -1,0 +1,9 @@
+format,multiplication,top1_percent,top5_percent
+FP32,exact,59.0,86.0
+E3M0,exact,47.0,73.0
+E3M0,AxCore estimate,47.0,73.0
+E2M1,exact,54.0,80.0
+E2M1,AxCore estimate,56.0,80.0
+E1M2,exact,52.0,78.0
+E1M2,AxCore estimate,2.0,11.0
+E1M2,AxCore mean-subnormal diagnostic,51.0,75.0

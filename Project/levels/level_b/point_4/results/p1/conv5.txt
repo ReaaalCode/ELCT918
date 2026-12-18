@@ -1,0 +1,9 @@
+CONV5 through the full system, P = 1 lanes
+  LOAD 148480 words of filter records into DDR2 (290 packets)
+  LOAD 43264 input words into buffer A (85 packets)
+  RUN conv5
+  CYCLES = 303379969 (6.068 s at 50 MHz)
+  OUTPUT conv5: 9216 words, 0 mismatches
+SUMMARY conv5: 9 checks, 0 errors, 303379969 cycles
+PASS: conv5
+Wall time: 101 s

@@ -1,0 +1,9 @@
+CONV3 through the full system
+  LOAD 167424 words of filter records into DDR2 (327 packets)
+  LOAD 32448 input words into buffer A (64 packets)
+  RUN conv3
+  CYCLES = 341163649 (6.823 s at 50 MHz)
+  OUTPUT conv3: 64896 words, 0 mismatches
+SUMMARY conv3: 9 checks, 0 errors, 341163649 cycles
+PASS: conv3
+Wall time: 162 s
