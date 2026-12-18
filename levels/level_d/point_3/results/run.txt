@@ -1,0 +1,112 @@
+Reference ready for 100 images
+Loaded 621760 weight words
+image 1: 9216/9216 words match, 673569861 cycles
+image 2: 9216/9216 words match, 673569800 cycles
+image 3: 9216/9216 words match, 673569805 cycles
+image 4: 9216/9216 words match, 673569804 cycles
+image 5: 9216/9216 words match, 673569805 cycles
+image 6: 9216/9216 words match, 673569785 cycles
+image 7: 9216/9216 words match, 673569797 cycles
+image 8: 9216/9216 words match, 673569812 cycles
+image 9: 9216/9216 words match, 673569782 cycles
+image 10: 9216/9216 words match, 673569839 cycles
+image 11: 9216/9216 words match, 673569791 cycles
+image 12: 9216/9216 words match, 673569810 cycles
+image 13: 9216/9216 words match, 673569862 cycles
+image 14: 9216/9216 words match, 673569871 cycles
+image 15: 9216/9216 words match, 673569750 cycles
+image 16: 9216/9216 words match, 673569833 cycles
+image 17: 9216/9216 words match, 673569783 cycles
+image 18: 9216/9216 words match, 673569859 cycles
+image 19: 9216/9216 words match, 673569817 cycles
+image 20: 9216/9216 words match, 673569782 cycles
+image 21: 9216/9216 words match, 673569818 cycles
+image 22: 9216/9216 words match, 673569849 cycles
+image 23: 9216/9216 words match, 673569801 cycles
+image 24: 9216/9216 words match, 673569817 cycles
+image 25: 9216/9216 words match, 673569792 cycles
+image 26: 9216/9216 words match, 673569821 cycles
+image 27: 9216/9216 words match, 673569838 cycles
+image 28: 9216/9216 words match, 673569851 cycles
+image 29: 9216/9216 words match, 673569822 cycles
+image 30: 9216/9216 words match, 673569819 cycles
+image 31: 9216/9216 words match, 673569909 cycles
+image 32: 9216/9216 words match, 673569853 cycles
+image 33: 9216/9216 words match, 673569834 cycles
+image 34: 9216/9216 words match, 673569843 cycles
+image 35: 9216/9216 words match, 673569798 cycles
+image 36: 9216/9216 words match, 673569869 cycles
+image 37: 9216/9216 words match, 673569832 cycles
+image 38: 9216/9216 words match, 673569935 cycles
+image 39: 9216/9216 words match, 673569791 cycles
+image 40: 9216/9216 words match, 673569807 cycles
+image 41: 9216/9216 words match, 673569755 cycles
+image 42: 9216/9216 words match, 673569802 cycles
+image 43: 9216/9216 words match, 673569841 cycles
+image 44: 9216/9216 words match, 673569861 cycles
+image 45: 9216/9216 words match, 673569832 cycles
+image 46: 9216/9216 words match, 673569823 cycles
+image 47: 9216/9216 words match, 673569809 cycles
+image 48: 9216/9216 words match, 673569841 cycles
+image 49: 9216/9216 words match, 673569786 cycles
+image 50: 9216/9216 words match, 673569856 cycles
+image 51: 9216/9216 words match, 673569776 cycles
+image 52: 9216/9216 words match, 673569807 cycles
+image 53: 9216/9216 words match, 673569823 cycles
+image 54: 9216/9216 words match, 673569891 cycles
+image 55: 9216/9216 words match, 673569856 cycles
+image 56: 9216/9216 words match, 673569824 cycles
+image 57: 9216/9216 words match, 673569852 cycles
+image 58: 9216/9216 words match, 673569903 cycles
+image 59: 9216/9216 words match, 673569759 cycles
+image 60: 9216/9216 words match, 673569804 cycles
+image 61: 9216/9216 words match, 673569767 cycles
+image 62: 9216/9216 words match, 673569857 cycles
+image 63: 9216/9216 words match, 673569835 cycles
+image 64: 9216/9216 words match, 673569830 cycles
+image 65: 9216/9216 words match, 673569798 cycles
+image 66: 9216/9216 words match, 673569778 cycles
+image 67: 9216/9216 words match, 673569847 cycles
+image 68: 9216/9216 words match, 673569801 cycles
+image 69: 9216/9216 words match, 673569807 cycles
+image 70: 9216/9216 words match, 673569930 cycles
+image 71: 9216/9216 words match, 673569828 cycles
+image 72: 9216/9216 words match, 673569770 cycles
+image 73: 9216/9216 words match, 673569781 cycles
+image 74: 9216/9216 words match, 673569773 cycles
+image 75: 9216/9216 words match, 673569826 cycles
+image 76: 9216/9216 words match, 673569808 cycles
+image 77: 9216/9216 words match, 673569810 cycles
+image 78: 9216/9216 words match, 673569860 cycles
+image 79: 9216/9216 words match, 673569833 cycles
+image 80: 9216/9216 words match, 673569807 cycles
+image 81: 9216/9216 words match, 673569908 cycles
+image 82: 9216/9216 words match, 673569809 cycles
+image 83: 9216/9216 words match, 673569840 cycles
+image 84: 9216/9216 words match, 673569808 cycles
+image 85: 9216/9216 words match, 673569790 cycles
+image 86: 9216/9216 words match, 673569818 cycles
+image 87: 9216/9216 words match, 673569796 cycles
+image 88: 9216/9216 words match, 673569818 cycles
+image 89: 9216/9216 words match, 673569928 cycles
+image 90: 9216/9216 words match, 673569803 cycles
+image 91: 9216/9216 words match, 673569795 cycles
+image 92: 9216/9216 words match, 673569853 cycles
+image 93: 9216/9216 words match, 673569773 cycles
+image 94: 9216/9216 words match, 673569819 cycles
+image 95: 9216/9216 words match, 673569834 cycles
+image 96: 9216/9216 words match, 673569820 cycles
+image 97: 9216/9216 words match, 673569828 cycles
+image 98: 9216/9216 words match, 673569848 cycles
+image 99: 9216/9216 words match, 673569815 cycles
+image 100: 9216/9216 words match, 673569851 cycles
+{
+  "images": 100,
+  "bit_exact_images": 100,
+  "top1_percent": 56.0,
+  "top5_percent": 80.0,
+  "cycles_min": 673569750,
+  "cycles_max": 673569935,
+  "cycles_mean": 673569823,
+  "seconds_mean": 13.471
+}

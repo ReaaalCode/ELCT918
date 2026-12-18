@@ -1,0 +1,4 @@
+unit,luts,ffs,dsps,wns_ns,fmax_mhz
+pe_mpfpma,29,37,0,-0.677,176
+pe_mul,44,40,0,0.754,236
+fp32_mul,601,174,2,-8.931,72

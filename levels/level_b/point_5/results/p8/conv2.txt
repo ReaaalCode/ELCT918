@@ -1,0 +1,9 @@
+CONV2 through the full system, P = 8 lanes
+  LOAD 77568 words of filter records into DDR2 (152 packets)
+  LOAD 46656 input words into buffer B (92 packets)
+  RUN conv2
+  CYCLES = 114783217 (2.296 s at 50 MHz)
+  OUTPUT conv2: 32448 words, 0 mismatches
+SUMMARY conv2: 9 checks, 0 errors, 114783217 cycles
+PASS: conv2
+Wall time: 219 s

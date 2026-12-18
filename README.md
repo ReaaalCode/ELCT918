@@ -77,5 +77,13 @@ both flags for the short convolution check.
 ```
 
 ## Status
-Phase 0 complete. The FP32 baseline on the 100 assigned validation images is
-59.0% top-1 and 86.0% top-5.
+- Phase 0: FP32 baseline on the 100 assigned validation images, 59.0% top-1 and 86.0% top-5.
+- [Level A](levels/level_a/) done: E2M1 chosen, bit-exact Python reference, Conv1–Conv5 bit-exact
+  in RTL simulation on images 1–5. Hardware arithmetic accuracy: 56% top-1, 80% top-5.
+- [Level B](levels/level_b/README.md) done: the full accelerator (DDR2, UART control unit, Ethernet,
+  8 PEs, 50 MHz) runs images 1–5 end to end in simulation, bit-exact, 6.93 s per image.
+- [Level C](levels/level_c/README.md) done: on the Nexys 4 DDR, images 1–5 match Python bit for bit
+  (9,216 of 9,216 output words each), 6.90 s per image at 50 MHz.
+- [Level D](levels/level_d/README.md) done: all 100 images on the board, bit-exact, 56% top-1 and
+  80% top-5; 8.5 J per image; second configuration with 4 PEs (13.47 s per image); the paper's
+  claim mostly holds on this FPGA.

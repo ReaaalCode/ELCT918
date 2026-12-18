@@ -1,0 +1,26 @@
+# Point 3 design sources (paths from the repository root). Used by run.py.
+# Level A conv engine (unchanged)
+rtl/conv.sv
+rtl/pe.sv
+rtl/fp32_add.sv
+rtl/fp32_mul.sv
+rtl/relu_fp16.sv
+rtl/bram.sv
+# Level B Point 1: DDR2 port
+levels/level_b/point_1/rtl/ddr_port.sv
+# Level B Point 2: host link
+levels/level_b/point_2/rtl/uart_rx.sv
+levels/level_b/point_2/rtl/uart_tx.sv
+levels/level_b/point_2/rtl/rmii_rx.sv
+levels/level_b/point_2/rtl/crc32_eth.sv
+levels/level_b/point_2/rtl/udp_rx.sv
+levels/level_b/point_2/rtl/eth_load.sv
+levels/level_b/point_2/rtl/ctrl.sv
+# Level B Point 3: system
+levels/level_b/point_3/rtl/max_pool.sv
+levels/level_b/point_3/rtl/layer_ctrl.sv
+levels/level_b/point_3/rtl/buf_port.sv
+levels/level_b/point_3/rtl/accel.sv
+# Testbench
+levels/level_b/point_2/tb/ram2ddr_model.sv
+levels/level_b/point_3/tb/accel_tb.sv

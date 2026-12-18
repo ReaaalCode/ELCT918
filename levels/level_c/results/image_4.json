@@ -1,0 +1,9 @@
+{
+  "image": "ILSVRC2012_val_00000004.JPEG",
+  "clock_hz": 50000000,
+  "cycles": 345180268,
+  "compute_seconds": 6.90360536,
+  "words": 9216,
+  "matching_words": 9216,
+  "first_mismatch": null
+}

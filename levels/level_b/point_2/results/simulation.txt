@@ -18,4 +18,4 @@ TEST 6: a packet with no LOAD armed is unexpected
 TEST 7: a half-sent command times out, then the link still works
 SUMMARY: 26 checks, 0 errors
 PASS: host link
-Wall time: 41 s
+Wall time: 47 s

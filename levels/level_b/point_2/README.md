@@ -41,10 +41,13 @@ The FPGA knows from the opcode how many bytes follow.
 | `0x03` | CLEAR | – | `0x06` | Clears the status, cancels a LOAD |
 | `0x10` | LOAD | dest (1), addr (4), words (4) | `0x06` or `0x15` | Arms Ethernet: the next packets go to `addr` |
 | `0x11` | READ | src (1), addr (4), words (2) | 2 bytes per word (low byte first), or `0x15` | Reads memory back |
+| `0x20` | RUN | layer (1) | `0x06` or `0x15` | Point 3: runs layer 1–5, or 0 = all five |
+| `0x21` | CYCLES | – | 4 bytes, low byte first | Point 3: clocks taken by the last RUN |
 
-- `dest` / `src` = 0 means DDR2. Point 3 adds the feature-map buffers.
-- Reserved for Point 3: run a layer, read the cycle counter.
+- `dest` / `src`: 0 = DDR2, 1 = buffer A, 2 = buffer B. In Point 2 only DDR2 is wired
+  (`MAX_MEM = 0`); Point 3 opens the buffers.
 - `0x06` = ACK, `0x15` = error.
+- Data from the FPGA is low byte first. Operands to the FPGA are high byte first.
 
 **Error behaviour**
 - Unknown opcode: answers `0x15`, sets *illegal opcode*.
@@ -53,13 +56,13 @@ The FPGA knows from the opcode how many bytes follow.
 - A command that stops halfway (an operand byte lost): dropped after 10 ms without a byte, so the
   next byte is read as a new opcode. An operand byte is never mistaken for an opcode, because the
   FPGA always counts the operand bytes.
-- LOAD or READ while a LOAD is still running: answers `0x15`.
+- LOAD, READ or RUN while busy: answers `0x15`.
 
 ## Status register
 | Bit | Name | Set when |
 |---|---|---|
-| 0 | load busy | a LOAD is armed or a packet is still being written |
-| 1 | load done | the last LOAD received all its words |
+| 0 | busy | a LOAD is armed or a packet is still being written, or a RUN is going (Point 3) |
+| 1 | done | the last LOAD received all its words, or the last RUN finished |
 | 2 | packet received | a good packet arrived |
 | 3 | CRC error | a packet for us had a wrong CRC |
 | 4 | packet lost | a packet is missing (seq jumped), or came while the last one was still being written |

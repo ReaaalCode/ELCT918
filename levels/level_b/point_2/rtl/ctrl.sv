@@ -8,12 +8,16 @@
 //  0x03  CLEAR   -                                        0x06   clears status, cancels a LOAD
 //  0x10  LOAD    dest(1) addr(4) words(4)                 0x06 / 0x15   arms Ethernet
 //  0x11  READ    src(1)  addr(4) words(2)                 2 bytes per word (low byte first) / 0x15
-//  dest/src 0 = DDR2. Unknown opcode -> 0x15. LOAD or READ while a LOAD is busy -> 0x15.
+//  0x20  RUN     layer(1)  1-5, or 0 = all five           0x06 / 0x15
+//  0x21  CYCLES  -                                        cycle counter, 4 bytes (low byte first)
+//  dest/src: 0 = DDR2, 1 = buffer A, 2 = buffer B (up to MAX_MEM). Unknown opcode -> 0x15.
+//  LOAD, READ or RUN while busy -> 0x15.
 //
-// Status: [0] load busy [1] load done [2] packet received [3] CRC error
+// Status: [0] busy (LOAD or RUN) [1] done (last LOAD or RUN) [2] packet received [3] CRC error
 //         [4] packet lost [5] illegal opcode [6] UART parity error [7] unexpected packet
 module ctrl #(
-    parameter int TIMEOUT = 500_000        // 10 ms at 50 MHz: drop a half-received command
+    parameter int TIMEOUT = 500_000,       // 10 ms at 50 MHz: drop a half-received command
+    parameter int MAX_MEM = 0              // highest dest/src: 0 = DDR2 only
 ) (
     input  logic clk, rst_n,
     // UART
@@ -33,10 +37,17 @@ module ctrl #(
     output logic [25:0] port_addr,
     input  logic port_done,
     input  logic [15:0] port_rdata,
+    output logic [1:0] mem_sel,            // memory of the last LOAD / READ
+    // Layer runs
+    output logic run_start,
+    output logic [2:0] run_layer,
+    input  logic run_busy, run_done,
+    input  logic [31:0] cycles,
     output logic [7:0] status,
     output logic [7:0] last_op
 );
     localparam logic [7:0] PING = 8'h01, STATUS = 8'h02, CLEAR = 8'h03, LOAD = 8'h10, READ = 8'h11;
+    localparam logic [7:0] RUN = 8'h20, CYCLES = 8'h21;
     localparam logic [7:0] ACK = 8'h06, ERR = 8'h15, PONG = 8'hA5;
 
     typedef enum logic [2:0] {IDLE, ARGS, EXEC, REPLY, MEM, WAIT_MEM, SEND_LO, SEND_HI} state_t;
@@ -48,14 +59,18 @@ module ctrl #(
     logic [19:0] wait_cnt;
     logic [15:0] word, left;
     logic [6:0] flags;                     // sticky status bits 1..7
+    logic [15:0] cycles_hi;
+    logic busy;
 
-    assign status = {flags[6:0], load_busy};
+    assign busy = load_busy || run_busy;
+    assign status = {flags[6:0], busy};
 
     // Operand bytes for each opcode.
     function automatic logic [3:0] operands(input logic [7:0] code);
         case (code)
             LOAD: return 4'd9;
             READ: return 4'd7;
+            RUN: return 4'd1;
             default: return 4'd0;
         endcase
     endfunction
@@ -81,14 +96,19 @@ module ctrl #(
             load_total <= '0;
             port_start <= 1'b0;
             port_addr <= '0;
+            mem_sel <= '0;
+            run_start <= 1'b0;
+            run_layer <= '0;
+            cycles_hi <= '0;
         end else begin
             tx_valid <= 1'b0;
             load_arm <= 1'b0;
             load_cancel <= 1'b0;
             port_start <= 1'b0;
+            run_start <= 1'b0;
 
             // Status events from the Ethernet side.
-            if (load_done) flags[0] <= 1'b1;
+            if (load_done || run_done) flags[0] <= 1'b1;
             if (got_pkt) flags[1] <= 1'b1;
             if (crc_err) flags[2] <= 1'b1;
             if (lost) flags[3] <= 1'b1;
@@ -131,8 +151,9 @@ module ctrl #(
                         end
                         LOAD: begin
                             // args = dest, addr[31:0], words[31:0]
-                            if (load_busy || args[71:64] != 0) reply <= ERR;
+                            if (busy || args[71:64] > MAX_MEM) reply <= ERR;
                             else begin
+                                mem_sel <= args[65:64];
                                 load_base <= args[57:32];
                                 load_total <= args[25:0];
                                 load_arm <= 1'b1;
@@ -142,13 +163,31 @@ module ctrl #(
                         end
                         READ: begin
                             // args = src, addr[31:0], words[15:0]
-                            if (load_busy || args[55:48] != 0) reply <= ERR;
+                            if (busy || args[55:48] > MAX_MEM) reply <= ERR;
                             else if (args[15:0] == 0) state <= IDLE;
                             else begin
+                                mem_sel <= args[49:48];
                                 port_addr <= args[41:16];
                                 left <= args[15:0];
                                 state <= MEM;
                             end
+                        end
+                        RUN: begin
+                            // args[7:0] = layer
+                            if (busy || args[7:0] > 5) reply <= ERR;
+                            else begin
+                                run_layer <= args[2:0];
+                                run_start <= 1'b1;
+                                flags[0] <= 1'b0;
+                                reply <= ACK;
+                            end
+                        end
+                        CYCLES: begin
+                            // Send the counter as two 16-bit halves, low half first.
+                            word <= cycles[15:0];
+                            cycles_hi <= cycles[31:16];
+                            left <= 16'd2;
+                            state <= SEND_LO;
                         end
                         default: begin
                             flags[4] <= 1'b1;
@@ -179,7 +218,9 @@ module ctrl #(
                     tx_valid <= 1'b1;
                     left <= left - 1'b1;
                     port_addr <= port_addr + 1'b1;
-                    state <= left == 1 ? IDLE : MEM;
+                    word <= cycles_hi;
+                    if (left == 1) state <= IDLE;
+                    else state <= op == CYCLES ? SEND_LO : MEM;
                 end
                 default: state <= IDLE;
             endcase

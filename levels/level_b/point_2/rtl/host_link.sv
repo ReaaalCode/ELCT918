@@ -83,6 +83,7 @@ module host_link #(
         .load_busy(load_busy), .got_pkt(got_pkt), .crc_err(crc_err), .lost(lost),
         .unexpected(unexpected), .load_done(load_done),
         .port_start(ctrl_start), .port_addr(ctrl_addr), .port_done(port_done), .port_rdata(port_rdata),
+        .mem_sel(), .run_start(), .run_layer(), .run_busy(1'b0), .run_done(1'b0), .cycles(32'd0),
         .status(status), .last_op(last_op));
 
     // One user at a time on the DDR2 port.

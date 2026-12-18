@@ -33,3 +33,4 @@ transcript
 
 # Vivado build folders
 levels/**/build/
+clockInfo.txt
