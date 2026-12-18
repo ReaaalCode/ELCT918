@@ -2,8 +2,11 @@
 
 Team 3. An FPGA accelerator built around an AxCore-style mixed-precision PE
 (FP16 activations × FP4 weights, multiplier-free mpFPMA, FP32 accumulation) running
-torchvision AlexNet conv1–conv5 bit-exact on the Nexys 4 DDR (xc7a100tcsg324-1).
+torchvision AlexNet conv1–conv5 bit-exact on the Nexys 4 DDR (xc7a100tcsg324-1), and FC6–FC8
+as well for the bonus.
 
+- Repository: https://github.com/ReaaalCode/ELCT918 (folder `Project`)
+- Report: [pdf_report/Report.docx](pdf_report/Report.docx)
 - Specification: [docs/00_project_spec.md](docs/00_project_spec.md)
 - Phase plan: [docs/01_phase_plan.md](docs/01_phase_plan.md)
 
